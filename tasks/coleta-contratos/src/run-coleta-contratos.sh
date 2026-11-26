@@ -6,6 +6,10 @@
 #   bash tasks/coleta-contratos/src/run-coleta-contratos.sh --coleta anual --ano 2026
 #   bash tasks/coleta-contratos/src/run-coleta-contratos.sh --coleta mensal --ano 2026 --mes 07
 #   bash tasks/coleta-contratos/src/run-coleta-contratos.sh --coleta diario --ano 2026 --mes 07 --dia 09
+#   bash tasks/coleta-contratos/src/run-coleta-contratos.sh --coleta anual --ano 2026 --arquivo itens
+#
+# --arquivo escolhe o CSV: contratos (padrão) ou itens, com os itens de cada
+# contrato; a coleta diária não publica itens.
 #
 # O caminho do coletor vem de COLETOR_CONTRATOS_DIR, no ambiente ou no .env da
 # raiz (o ambiente tem precedência). A validação dos argumentos fica no coletor.
@@ -61,6 +65,7 @@ COLETA=""
 ANO=""
 MES=""
 DIA=""
+ARQUIVO="contratos"
 args=("$@")
 i=0
 while [ $i -lt ${#args[@]} ]; do
@@ -69,16 +74,16 @@ while [ $i -lt ${#args[@]} ]; do
     -h|--help)
       exec bash "$WRAPPER" --help
       ;;
-    --coleta|--ano|--mes|--dia)
+    --coleta|--ano|--mes|--dia|--arquivo)
       valor="${args[$((i + 1))]:-}"
       i=$((i + 1))
       ;;
-    --coleta=*|--ano=*|--mes=*|--dia=*)
+    --coleta=*|--ano=*|--mes=*|--dia=*|--arquivo=*)
       valor="${arg#*=}"
       arg="${arg%%=*}"
       ;;
     *)
-      echo "Erro: argumento não aceito: '$arg'. Use --coleta, --ano, --mes e --dia." >&2
+      echo "Erro: argumento não aceito: '$arg'. Use --coleta, --ano, --mes, --dia e --arquivo." >&2
       exit 2
       ;;
   esac
@@ -87,6 +92,7 @@ while [ $i -lt ${#args[@]} ]; do
     --ano) ANO="$valor" ;;
     --mes) MES="$valor" ;;
     --dia) DIA="$valor" ;;
+    --arquivo) ARQUIVO="$valor" ;;
   esac
   i=$((i + 1))
 done
@@ -112,9 +118,15 @@ ROTULO="$(IFS=-; echo "${PARTES[*]}")"
 
 AGORA="$(date +%Y%m%d_%H%M%S)"
 # Caminho relativo à raiz: funciona também com o Python do Windows chamado pelo WSL.
-DESTINO="${TASK_DIR}/outputs/${COLETA}/${PASTAS}/${AGORA}_contratos_${COLETA}_${ROTULO}.csv"
+# O nome do arquivo entra no caminho antes de chegar ao coletor, então só os
+# valores que ele aceita passam; outro valor seria recusado por ele de todo modo.
+case "$ARQUIVO" in
+  contratos|itens) ;;
+  *) echo "Erro: --arquivo inválido: '$ARQUIVO'. Use contratos ou itens." >&2; exit 2 ;;
+esac
+DESTINO="${TASK_DIR}/outputs/${COLETA}/${PASTAS}/${AGORA}_${ARQUIVO}_${COLETA}_${ROTULO}.csv"
 LOG_DIR="${TASK_DIR}/outputs/LOGS"
-LOG_FILE="${LOG_DIR}/run-coleta-contratos-${COLETA}-${ROTULO}-${AGORA}.log"
+LOG_FILE="${LOG_DIR}/run-coleta-${ARQUIVO}-${COLETA}-${ROTULO}-${AGORA}.log"
 mkdir -p "$LOG_DIR"
 
 COMMIT="$(git -C "$COLETOR_CONTRATOS_DIR" rev-parse --short HEAD 2>/dev/null || echo "desconhecido")"

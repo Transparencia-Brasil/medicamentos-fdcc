@@ -1,0 +1,623 @@
+<title>Pregão 90113/2025, do edital ao empenho</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: caderno de apuração. Barra de contadores fixa no topo; abaixo, duas colunas:
+   o texto rola em cenas à esquerda e um "palco" fixo à direita muda de estado (16 linhas
+   que viram 3). Depois, o mapa de fluxo em largura total e o caderno de perguntas. */
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --ink: #15181d;
+  --ink-2: #474e59;
+  --muted: #6b7380;
+  --line: #d8dce2;
+  --link: #24518f;
+  --ask: #fab219;
+  --ask-ink: #241a00;
+  --ask-bg: #fff3d1;
+  --hatch: #9aa1ab;
+  --A: #2a78d6;
+  --S: #eb6834;
+  --V: #1baf7a;
+  --f-num: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1115; --surface: #171a20; --ink: #eceff3; --ink-2: #c0c6cf; --muted: #8b93a0;
+    --line: #2b3038; --link: #8fb4ff; --ask-bg: #392d0f; --hatch: #5f6672;
+    --A: #3987e5; --S: #d95926; --V: #199e70; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1115; --surface: #171a20; --ink: #eceff3; --ink-2: #c0c6cf; --muted: #8b93a0;
+  --line: #2b3038; --link: #8fb4ff; --ask-bg: #392d0f; --hatch: #5f6672;
+  --A: #3987e5; --S: #d95926; --V: #199e70; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.page { max-width: 1180px; margin: 0 auto; }
+h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-family: var(--f-num); font-weight: 700; font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: -0.01em; }
+h2 { font-family: var(--f-num); font-weight: 600; font-size: 1.6rem; }
+p { margin: 0; }
+a { color: var(--link); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+code { font-family: var(--f-mono); font-size: 0.82em; background: var(--bg); border: 1px solid var(--line); padding: 0 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+
+/* Abertura */
+.intro { padding-block: 44px 28px; display: grid; gap: 14px; max-width: 760px; }
+.kicker { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.intro .lead { font-size: 1.12rem; color: var(--ink-2); }
+
+/* Barra de contadores */
+.contadores { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface); border-block: 1px solid var(--line); }
+.contadores .page { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ct { padding: 8px 12px; border-left: 1px solid var(--line); min-width: 0; }
+.ct:first-child { border-left: 0; padding-left: 0; }
+.ct span { display: block; font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ct b { font-family: var(--f-num); font-weight: 600; font-size: 1.25rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Narrativa */
+.historia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; padding-block: 24px 40px; }
+.cenas { display: grid; }
+.cena { min-height: min(78vh, 760px); display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-block: 24px; }
+.cena:first-child { min-height: min(50vh, 420px); justify-content: flex-start; padding-top: 32px; }
+.cena .quando { font-family: var(--f-mono); font-size: 0.8rem; color: var(--muted); }
+.cena h2 { font-size: 1.5rem; }
+.cena p { max-width: 58ch; }
+.falta { background-image: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--hatch) 28%, transparent) 7px 9px); border: 1px dashed var(--hatch); border-radius: 10px; padding: 18px; display: grid; gap: 10px; }
+.falta .rot { font-family: var(--f-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.pergunta { background: var(--ask-bg); border-radius: 8px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; max-width: 58ch; }
+.pergunta .n { grid-row: span 2; background: var(--ask); color: var(--ask-ink); font-family: var(--f-num); font-weight: 700; border-radius: 6px; padding: 1px 7px; font-size: 0.9rem; }
+.pergunta b { font-weight: 600; }
+.pergunta small { color: var(--ink-2); font-size: 0.85rem; }
+.campo { font-size: 0.84rem; color: var(--muted); }
+
+/* Palco */
+.palco-wrap { position: relative; }
+.palco { position: sticky; top: 76px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 8px; }
+.palco-cab { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-family: var(--f-mono); font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.linhas { display: grid; }
+.linha { display: grid; grid-template-columns: 10px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 10px; align-items: center; font-size: 0.86rem; padding: 3px 0; border-bottom: 1px solid var(--line); max-height: 60px; overflow: hidden; transition: opacity 400ms ease, max-height 500ms ease, padding 500ms ease; }
+.linha:last-child { border-bottom: 0; }
+.linha .cor { width: 10px; height: 10px; border-radius: 3px; background: var(--line); }
+.linha .nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.linha .est, .linha .res { font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
+.linha .est, .linha .res, .linha .barra { opacity: 0; transition: opacity 300ms ease; }
+.linha .zero { color: var(--ink); font-weight: 600; }
+.linha .barra { grid-column: 2 / -1; display: none; gap: 3px; padding-top: 4px; }
+.trilho { height: 14px; border-radius: 4px; overflow: hidden; background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--hatch) 35%, transparent) 5px 7px); border: 1px solid var(--line); }
+.trilho i { display: block; height: 100%; width: 100%; border-radius: 3px; transition: width 700ms ease; }
+.barra small { font-size: 0.78rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.vence .cor { background: var(--c); }
+.vence .trilho i { background: var(--c); }
+.legenda-palco { font-size: 0.78rem; color: var(--muted); }
+
+.palco[data-estado="edital"] .est,
+.palco[data-estado="resultado"] .est { opacity: 1; }
+.palco[data-estado="resultado"] .res,
+.palco[data-estado="atas"] .res,
+.palco[data-estado="compras"] .res { opacity: 1; }
+.palco[data-estado="resultado"] .perde { opacity: 0.25; }
+.palco[data-estado="atas"] .perde,
+.palco[data-estado="compras"] .perde { opacity: 0; max-height: 0; padding-block: 0; border-bottom-width: 0; }
+.palco[data-estado="atas"] .vence .barra,
+.palco[data-estado="compras"] .vence .barra { display: grid; opacity: 1; }
+.palco[data-estado="atas"] .linha.vence,
+.palco[data-estado="compras"] .linha.vence { max-height: 120px; padding-block: 10px; }
+.palco[data-estado="compras"] .trilho i { width: var(--uso); }
+.palco .so-compras { display: none; }
+.palco[data-estado="compras"] .so-compras { display: inline; }
+.palco[data-estado="compras"] .so-atas { display: none; }
+
+/* Mapa de fluxo */
+.mapa { background: var(--surface); border-block: 1px solid var(--line); padding-block: 40px; }
+.mapa .page { display: grid; gap: 18px; }
+.mapa-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; }
+.mapa-topo p { max-width: 70ch; color: var(--ink-2); }
+.chave { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 0.88rem; }
+.chave span { padding: 6px 10px; color: var(--muted); }
+.chave button { font: inherit; border: 0; border-left: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 14px; cursor: pointer; }
+.chave button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.svg-scroll { overflow-x: auto; }
+#fluxo { display: block; width: 100%; min-width: 900px; height: auto; }
+#fluxo .banda { opacity: 0.42; transition: opacity 150ms ease; }
+#fluxo .no { cursor: pointer; }
+#fluxo .no rect { transition: opacity 150ms ease; }
+#fluxo text { font-family: var(--f-body); font-size: 12.5px; fill: var(--ink); }
+#fluxo .t2 { fill: var(--ink-2); font-size: 11.5px; }
+#fluxo .cab { font-family: var(--f-num); font-weight: 600; font-size: 15px; }
+#fluxo .fonte { font-family: var(--f-mono); font-size: 10.5px; fill: var(--muted); }
+#fluxo .lbl { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+#fluxo[data-foco] .banda { opacity: 0.12; }
+#fluxo[data-foco="A"] .m-A, #fluxo[data-foco="S"] .m-S, #fluxo[data-foco="V"] .m-V { opacity: 0.8; }
+#fluxo .no.sel rect { stroke: var(--ink); stroke-width: 2px; }
+#fluxo .no:focus { outline: none; }
+#fluxo .no:focus-visible rect { stroke: var(--link); stroke-width: 3px; }
+.painel { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; background: var(--bg); }
+.painel h3 { font-family: var(--f-num); font-weight: 600; font-size: 1.2rem; }
+.painel p { max-width: 80ch; }
+.painel .lei { color: var(--ink-2); }
+.legenda-mapa { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.84rem; color: var(--ink-2); }
+.legenda-mapa i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legenda-mapa .h { background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--hatch) 3px 5px); border: 1px solid var(--hatch); }
+.legenda-mapa .g { border: 1.5px dashed var(--hatch); }
+
+/* Caderno */
+.caderno { padding-block: 44px; display: grid; gap: 22px; }
+.caderno > p { max-width: 70ch; color: var(--ink-2); }
+.lista-perg { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+.sim { font-weight: 600; }
+.nao { color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding-block: 24px 48px; color: var(--muted); font-size: 0.86rem; display: grid; gap: 8px; }
+
+@media (max-width: 860px) {
+  .historia { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .palco-wrap { order: -1; position: sticky; top: 58px; z-index: 5; }
+  .palco { position: static; max-height: 44vh; overflow: hidden; padding: 10px 12px; box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.35); }
+  .linha { font-size: 0.76rem; padding: 1px 0; grid-template-columns: 8px minmax(0, 1.4fr) minmax(0, 1fr); }
+  .linha .cor { width: 8px; height: 8px; }
+  .linha .est { display: none; }
+  .palco[data-estado="edital"] .res { display: none; }
+  .palco[data-estado="edital"] .est { display: block; }
+  .legenda-palco { display: none; }
+  .cena { min-height: min(70vh, 640px); }
+  .ct { padding: 6px 8px; }
+  .ct b { font-size: 1rem; }
+  .ct span { font-size: 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .linha, .linha .est, .linha .res, .linha .barra, .trilho i, #fluxo .banda { transition: none; }
+}
+</style>
+
+<header class="gutter">
+  <div class="page intro">
+    <span class="kicker">Estudo de caso · ciclo da contratação</span>
+    <h1>Pregão SRP 90113/2025: do edital ao empenho</h1>
+    <p class="lead">Em setembro de 2025, o Ministério da Saúde abriu um pregão para registrar preços de 16 medicamentos de uso contínuo. Este estudo acompanha o processo etapa por etapa, do edital ao empenho, com os dados disponíveis em cada uma. Os pontos de atenção são perguntas para apuração, não conclusões.</p>
+    <p class="muted">Pregão eletrônico 90113/2025 · Ministério da Saúde, DLOG (UASG 250005) · registro de preços</p>
+  </div>
+</header>
+
+<div class="contadores gutter" aria-live="polite">
+  <div class="page">
+    <div class="ct"><span>Itens</span><b id="c-itens">16</b></div>
+    <div class="ct"><span>Adjudicado</span><b id="c-adj">R$ 0</b></div>
+    <div class="ct"><span>Contratado</span><b id="c-comp">R$ 0</b></div>
+    <div class="ct"><span>Data</span><b id="c-data">17/09/2025</b></div>
+  </div>
+</div>
+
+<main class="gutter">
+<div class="page historia">
+
+  <div class="cenas">
+    <section class="cena" data-estado="abertura" data-ct="16|R$ 0|R$ 0|17/09/2025">
+      <span class="quando">Como ler</span>
+      <p>Ao rolar a página, o quadro ao lado acompanha cada etapa: cada linha é um dos 16 itens do pregão. A barra no topo mostra o total adjudicado e o total contratado. As etapas sem dados na fonte aparecem hachuradas.</p>
+    </section>
+
+    <section class="cena" data-estado="abertura" data-ct="16|R$ 0|R$ 0|antes de 17/09">
+      <div class="falta">
+        <span class="rot">Etapa sem dados · Planejamento</span>
+        <p>Antes do edital, o órgão decide o que comprar, quanto e por quê: estudo técnico, termo de referência, pesquisa de preços e a ligação com o plano de contratações anual (Lei 14.133, arts. 18 e 12, VII). Nada disso está na release, que não tem o bloco <code>planning</code>.</p>
+        <p class="campo">Onde estaria: o plano anual (PCA) no PNCP; o estudo e o termo nos anexos do edital.</p>
+      </div>
+    </section>
+
+    <section class="cena" data-estado="edital" data-ct="16|R$ 0|R$ 0|17/09/2025">
+      <span class="quando">17/09/2025 · o edital</span>
+      <h2>Edital: 16 itens, 3 com valor estimado</h2>
+      <p>O edital é publicado como pregão, obrigatório para bens comuns (art. 28, I), com registro de preços: quem vencer se compromete com o preço por um ano, e o ministério compra quando precisar. O modo de disputa é Aberto-Fechado.</p>
+      <p>No quadro, a coluna do meio é o preço estimado por unidade. Só 3 itens têm valor. Os outros 13 vêm com R$ 0,00, e o valor estimado total, R$ 19.380, soma só esses 3.</p>
+      <div class="pergunta"><span class="n">1</span><b>Os 13 itens com estimativa R$ 0,00 são orçamento sigiloso, que a lei permite (art. 24), ou falta de dado?</b><small>Medir: itens com <code>tender.items[].unit.value</code> igual a 0. Temos o dado.</small></div>
+      <p class="campo">Campos: <code>tender.value</code>, <code>tender.items</code>, <code>tender.procurementMethodDetails</code> (<code>srp: true</code>).</p>
+    </section>
+
+    <section class="cena" data-estado="edital" data-ct="16|R$ 0|R$ 0|30/09/2025">
+      <span class="quando">17/09 a 30/09/2025 · as propostas</span>
+      <h2>Propostas: prazo de 13 dias</h2>
+      <p>As empresas tiveram de 17 a 30 de setembro para mandar propostas: 13 dias corridos, 9 dias úteis. Na compra de bens pelo menor preço, o mínimo é de 8 dias úteis (art. 55, I, a), e foi cumprido.</p>
+      <div class="falta">
+        <span class="rot">Etapa sem dados · A disputa</span>
+        <p>Quantas empresas participaram, quais lances deram, quem foi desclassificado: nada disso está na fonte. O OCDS do Compras.gov.br não traz o bloco <code>bids</code>, e só os 3 vencedores aparecem como participantes.</p>
+        <p class="campo">Onde estaria: na ata da sessão do pregão.</p>
+      </div>
+      <div class="pergunta"><span class="n">2</span><b>Quantas empresas disputaram cada item?</b><small>Poucos participantes é um dos sinais mais usados de baixa competição. Precisa de outra fonte.</small></div>
+    </section>
+
+    <section class="cena" data-estado="resultado" data-ct="3 de 16|R$ 18.080|R$ 0|11/11/2025">
+      <span class="quando">11/11/2025 · o resultado</span>
+      <h2>Resultado: 3 de 16 itens adjudicados</h2>
+      <p>O resultado sai 42 dias após o fim do prazo de propostas. Dos 16 itens, 13 ficam sem vencedor. Os 3 adjudicados são atenolol (Provide Hospitalar), sinvastatina 10 mg (G.O Medical) e varfarina (Phoenix Distribuidora), somando R$ 18.080.</p>
+      <p>No quadro, os 13 itens sem vencedor são os mesmos 13 sem valor estimado.</p>
+      <div class="pergunta"><span class="n">3</span><b>Por que 13 itens ficaram sem vencedor: deserto, fracassado ou ainda em andamento? Foram licitados de novo?</b><small>Medir: itens sem adjudicação. Temos o dado; o motivo, não.</small></div>
+      <div class="pergunta"><span class="n">4</span><b>Por que a sinvastatina saiu exatamente pelo preço estimado, sem desconto?</b><small>Comparar com outras compras do mesmo código CATMAT (<code>tender.lots[].catalogItemCode</code>).</small></div>
+      <p class="campo">Campos: <code>awards[].date</code>, <code>awards[].suppliers</code>, <code>awards[].items[].unit.value</code>.</p>
+    </section>
+
+    <section class="cena" data-estado="atas" data-ct="3 de 16|R$ 18.080|R$ 0|09/12/2025">
+      <span class="quando">02/12 e 09/12/2025 · as atas</span>
+      <h2>Atas: 3 preços registrados por um ano</h2>
+      <p>Cada vencedor assina uma ata de registro de preços: sinvastatina e varfarina em 02/12, atenolol em 09/12. A ata vale por até 1 ano, prorrogável por mais 1 (art. 84), e não obriga o ministério a comprar. No quadro, cada barra cheia é o valor registrado: R$ 10.880, R$ 1.200 e R$ 6.000.</p>
+      <p>Cada ata tem o seu próprio processo SEI, e é esse número que vai aparecer no contrato. É assim que se liga uma compra à sua ata.</p>
+      <div class="pergunta"><span class="n">5</span><b>Outros órgãos aderiram a estas atas (a carona, art. 86)?</b><small>Precisa de outra fonte: as adesões não estão na tabela de atas.</small></div>
+      <p class="campo">Fonte: tabela de atas do PNCP (<code>atas_2025.csv</code>), ligada à release porque <code>id_compra</code> = <code>tender.id</code>.</p>
+    </section>
+
+    <section class="cena" data-estado="compras" data-ct="3 de 16|R$ 18.080|R$ 7.600|08/04/2026">
+      <span class="quando">27/02 a 08/04/2026 · as compras</span>
+      <h2>Contratos e empenho: R$ 7.600 contratados</h2>
+      <p>A primeira contratação é a da sinvastatina: contrato 00055/2026, de R$ 4.000, em 27/02 (37% da ata). Em 23/03, a varfarina é comprada sem contrato, só com a nota de empenho 2026NE000313, de R$ 612 (51% da ata), para a Saúde Indígena (SESAI). Em 08/04, o atenolol: contrato 00101/2026, de R$ 2.988 (50% da ata).</p>
+      <p>A nota de empenho reserva o dinheiro no orçamento. Ela pode substituir o contrato em compras com entrega imediata e integral, sem obrigações futuras (art. 95).</p>
+      <div class="pergunta"><span class="n">6</span><b>A compra da varfarina só por empenho se enquadra no art. 95?</b><small>A descrição do empenho cita a SESAI e a natureza de despesa 33.90.30.09 (material farmacológico).</small></div>
+      <p class="campo">Campos: <code>contracts[]</code> (<code>title</code>, <code>dateSigned</code>, <code>value</code>, <code>awardID</code>), vindos do Contratos.gov.br.</p>
+    </section>
+
+    <section class="cena" data-estado="compras" data-ct="3 de 16|R$ 18.080|R$ 7.600|10/07/2026">
+      <span class="quando">10/07/2026 · a fonte para</span>
+      <h2>Limite dos dados: fonte encerrada em 10/07/2026</h2>
+      <p>O Contratos.gov.br parou de publicar em 10/07/2026. Até ali, R$ 10.480 das atas, 58% do registrado, não tinham virado compra. As atas valem até dezembro de 2026, então pode ter havido compras depois, que não aparecem.</p>
+      <div class="pergunta"><span class="n">7</span><b>O saldo de R$ 10.480 foi usado até dezembro de 2026?</b><small>Precisa de dados de contratos posteriores a 10/07/2026.</small></div>
+      <div class="falta">
+        <span class="rot">Etapa sem dados · Entrega e pagamento</span>
+        <p>Cada contrato prevê uma parcela de pagamento (<code>contracts[].milestones</code>), mas não há dado de entrega, de liquidação nem de pagamento.</p>
+        <p class="campo">Onde estaria: para órgãos federais, nas despesas por empenho do Portal da Transparência.</p>
+      </div>
+      <div class="pergunta"><span class="n">8</span><b>O ministério pagou o que contratou, depois da entrega?</b><small>Precisa de outra fonte.</small></div>
+    </section>
+  </div>
+
+  <div class="palco-wrap">
+    <div class="palco" id="palco" data-estado="abertura" aria-label="Os 16 itens do pregão, conforme a etapa">
+      <div class="palco-cab"><span>Item</span><span id="palco-etapa">16 itens licitados</span></div>
+      <div class="linhas" id="linhas"></div>
+      <p class="legenda-palco" id="legenda-palco">Cada linha é um item do pregão.</p>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<section class="mapa gutter" aria-labelledby="mapa-titulo">
+  <div class="page">
+    <div class="mapa-topo">
+      <div style="display: grid; gap: 8px;">
+        <span class="kicker">Visão consolidada do ciclo</span>
+        <h2 id="mapa-titulo">Fluxo de valores e itens por etapa</h2>
+        <p>Cada faixa é um medicamento, do valor estimado ao contratado, com as mesmas cores do quadro acima. A espessura é proporcional ao valor ou ao número de itens. O que sai por baixo, hachurado, é o que não chegou à etapa seguinte: itens sem vencedor, desconto e saldo das atas. Clique em um bloco para ver a etapa, o campo de origem e a pergunta.</p>
+      </div>
+      <div class="chave" role="group" aria-label="Contar o fluxo em">
+        <span>Contar em</span>
+        <button type="button" id="modo-rs" aria-pressed="true">R$</button>
+        <button type="button" id="modo-itens" aria-pressed="false">itens</button>
+      </div>
+    </div>
+    <div class="legenda-mapa">
+      <span><i style="background: var(--A)"></i>Atenolol 100 mg</span>
+      <span><i style="background: var(--S)"></i>Sinvastatina 10 mg</span>
+      <span><i style="background: var(--V)"></i>Varfarina 5 mg</span>
+      <span><i class="h"></i>sai do fluxo</span>
+      <span><i class="g"></i>etapa ou valor sem dado</span>
+    </div>
+    <div class="svg-scroll"><svg id="fluxo" viewBox="0 0 1200 480" role="group" aria-label="Mapa de fluxo do pregão 90113/2025"></svg></div>
+    <div class="painel" id="painel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="caderno gutter" aria-labelledby="cad-titulo">
+  <div class="page" style="display: grid; gap: 22px;">
+    <span class="kicker">Para levar a outros casos</span>
+    <h2 id="cad-titulo">Caderno de perguntas</h2>
+    <p class="muted" style="max-width: 70ch;">As perguntas deste caso, generalizadas para qualquer contratação. A última coluna diz se já dá para responder com os dados do projeto.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Etapa</th><th>Pergunta</th><th>Como medir</th><th>Com nossos dados?</th></tr></thead>
+      <tbody>
+        <tr><td>Planejamento</td><td>A compra estava no plano anual?</td><td>Cruzar com o PCA</td><td class="nao">Precisa do PCA (PNCP)</td></tr>
+        <tr><td>Edital</td><td>Foi contratação direta? Com qual justificativa?</td><td><code>procurementMethod</code>, <code>procurementMethodRationale</code></td><td class="sim">Sim</td></tr>
+        <tr><td>Edital</td><td>Quantos itens têm valor estimado zerado? (pergunta 1)</td><td><code>tender.items[].unit.value</code> igual a 0</td><td class="sim">Sim</td></tr>
+        <tr><td>Propostas</td><td>O prazo respeitou o mínimo da lei?</td><td><code>tenderPeriod</code> em dias úteis</td><td class="sim">Sim, quando há <code>tenderPeriod</code></td></tr>
+        <tr><td>Propostas</td><td>Quantas empresas disputaram? (pergunta 2)</td><td><code>bids</code></td><td class="nao">Precisa de outra fonte</td></tr>
+        <tr><td>Resultado</td><td>Quantos itens ficaram sem vencedor? (pergunta 3)</td><td>itens sem adjudicação</td><td class="sim">Sim</td></tr>
+        <tr><td>Resultado</td><td>Qual foi o desconto sobre o estimado? (pergunta 4)</td><td>preço adjudicado contra estimado</td><td class="sim">Sim, quando há estimativa</td></tr>
+        <tr><td>Resultado</td><td>Um fornecedor concentrou os itens?</td><td>itens por fornecedor em <code>awards</code></td><td class="sim">Sim</td></tr>
+        <tr><td>Ata</td><td>A ata foi assinada antes do resultado ou cancelada?</td><td>datas e status da ata</td><td class="sim">Sim (tabela de atas)</td></tr>
+        <tr><td>Ata</td><td>Outros órgãos aderiram? (pergunta 5)</td><td>adesões à ata</td><td class="nao">Precisa de outra fonte</td></tr>
+        <tr><td>Compra</td><td>Comprou mais do que a ata ou o adjudicado?</td><td>soma de <code>contracts.value</code> contra ata e <code>awards.value</code></td><td class="sim">Sim</td></tr>
+        <tr><td>Compra</td><td>Contrato assinado antes do resultado ou fora da vigência da ata?</td><td><code>dateSigned</code> contra <code>awards.date</code> e a vigência</td><td class="sim">Sim</td></tr>
+        <tr><td>Compra</td><td>Empenho no lugar do contrato está dentro da lei? (pergunta 6)</td><td>tipo do instrumento em <code>contracts[].title</code></td><td class="sim">Sim, o tipo; o enquadramento, não</td></tr>
+        <tr><td>Compra</td><td>O fornecedor do contrato venceu a licitação?</td><td>contrato sem <code>awardID</code></td><td class="sim">Sim</td></tr>
+        <tr><td>Compra</td><td>Quanto de cada ata foi usado? (pergunta 7)</td><td>contratos contra <code>valor_total</code> da ata</td><td class="sim">Sim, até 10/07/2026</td></tr>
+        <tr><td>Pagamento</td><td>Pagou mais, ou antes, do que devia? (pergunta 8)</td><td>liquidações e pagamentos</td><td class="nao">Federal: Portal da Transparência. GDF: task <code>coleta-empenhos</code></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<footer class="gutter">
+  <div class="page" style="display: grid; gap: 8px;">
+    <p><b>Fontes.</b> Release OCDS <code>ocds-914jxj-25000505901132025</code> (Compras.gov.br, publicação 157 da Open Contracting Partnership), com os contratos e o empenho vindos do Contratos.gov.br (task <code>mapeamento-ocds</code>, contratos publicados até 10/07/2026). Como o pregão é um registro de preços, no pacote OCDS cada contrato e o empenho são processos próprios, ligados ao pregão por <code>relatedProcesses</code>. Atas: tabela do PNCP em <code>tasks/analise-arp/docs/inputs/atas_2025.csv</code>. Desconto, saldo e percentuais de uso foram calculados a partir desses valores.</p>
+    <p><b>No PNCP:</b> <a href="https://pncp.gov.br/app/editais/00394544000185/2025/002176" target="_blank" rel="noopener">compra 2176/2025</a> · <a href="https://pncp.gov.br/app/atas/00394544000185/2025/2176/1" target="_blank" rel="noopener">ata 00204/2025</a> · <a href="https://pncp.gov.br/app/atas/00394544000185/2025/2176/2" target="_blank" rel="noopener">ata 00203/2025</a> · <a href="https://pncp.gov.br/app/atas/00394544000185/2025/2176/3" target="_blank" rel="noopener">ata 00224/2025</a>.</p>
+    <p>Transparência Brasil · projeto medicamentos-fdcc.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Dados do caso (conferidos contra a release e a tabela de atas) ----------
+  var ITENS = [
+    ["Alopurinol 100 mg", "43.000"], ["Alopurinol 300 mg", "46.000"], ["Amiodarona 200 mg", "80.000"],
+    ["Atenolol 100 mg", "50.000", "A"], ["Carvedilol 25 mg", "30.000"], ["Carvedilol 6,25 mg", "100.000"],
+    ["Digoxina 0,25 mg", "45.000"], ["Doxazosina 2 mg", "91.000"], ["Gliclazida 30 mg", "300.000"],
+    ["Levotiroxina 100 mcg", "65.000"], ["Levotiroxina 25 mcg", "84.000"], ["Levotiroxina 50 mcg", "86.000"],
+    ["Sinvastatina 10 mg", "136.000", "S"], ["Sinvastatina 20 mg", "861.000"], ["Sinvastatina 40 mg", "161.000"],
+    ["Varfarina 5 mg", "10.000", "V"]
+  ];
+  var MED = {
+    A: { nome: "Atenolol 100 mg", forn: "Provide Hospitalar", unitEst: "0,14", unitAdj: "0,12", dif: "−14%", est: 7000, adj: 6000,
+         ata: "00224/2025", ataData: "09/12/2025", vig: "11/12/2025 a 11/12/2026", proc: "25000.198083/2025-55",
+         inst: "Contrato 00101/2026", instData: "08/04/2026", comp: 2988, uso: 49.8, usoTxt: "50%", vigInst: "08/04/2027", qtd: "50.000" },
+    S: { nome: "Sinvastatina 10 mg", forn: "G.O Medical", unitEst: "0,08", unitAdj: "0,08", dif: "0%", est: 10880, adj: 10880,
+         ata: "00204/2025", ataData: "02/12/2025", vig: "04/12/2025 a 04/12/2026", proc: "25000.198096/2025-24",
+         inst: "Contrato 00055/2026", instData: "27/02/2026", comp: 4000, uso: 36.8, usoTxt: "37%", vigInst: "27/02/2027", qtd: "136.000" },
+    V: { nome: "Varfarina 5 mg", forn: "Phoenix Distribuidora", unitEst: "0,15", unitAdj: "0,12", dif: "−20%", est: 1500, adj: 1200,
+         ata: "00203/2025", ataData: "02/12/2025", vig: "04/12/2025 a 04/12/2026", proc: "25000.198115/2025-12",
+         inst: "Empenho 2026NE000313", instData: "23/03/2026", comp: 612, uso: 51, usoTxt: "51%", vigInst: "31/12/2026", qtd: "10.000" }
+  };
+  var ORDEM = ["A", "S", "V"];
+  function rs(v) { return "R$ " + v.toLocaleString("pt-BR"); }
+
+  // ---------- Palco: 16 linhas ----------
+  var linhas = document.getElementById("linhas");
+  ITENS.forEach(function (it) {
+    var k = it[2], m = k ? MED[k] : null;
+    var d = document.createElement("div");
+    d.className = "linha " + (k ? "vence" : "perde");
+    if (k) d.style.setProperty("--c", "var(--" + k + ")");
+    if (k) d.style.setProperty("--uso", m.uso + "%");
+    var est = k ? "R$ " + m.unitEst + " /un." : '<span class="zero">R$ 0,00</span>';
+    var res = k ? m.forn + " · R$ " + m.unitAdj + " (" + m.dif + ")" : "sem vencedor";
+    d.innerHTML = '<span class="cor"></span><span class="nome">' + it[0] + '</span>' +
+      '<span class="est">' + est + '</span><span class="res">' + res + '</span>' +
+      (k ? '<div class="barra"><div class="trilho"><i></i></div><small>' +
+        '<span class="so-atas">Ata ' + m.ata + ' · ' + rs(m.adj) + ' registrados</span>' +
+        '<span class="so-compras">' + m.inst + ' · ' + rs(m.comp) + ' (' + m.usoTxt + ' da ata) · saldo ' + rs(m.adj - m.comp) + '</span>' +
+        '</small></div>' : "");
+    linhas.appendChild(d);
+  });
+
+  var palco = document.getElementById("palco"), etapa = document.getElementById("palco-etapa"), leg = document.getElementById("legenda-palco");
+  var ROT = {
+    abertura: ["16 itens licitados", "Cada linha é um item do pregão."],
+    edital: ["preço estimado por unidade", "R$ 0,00: item sem valor estimado na fonte."],
+    resultado: ["resultado em 11/11/2025", "Apagado: item sem vencedor. Ao lado: fornecedor, preço adjudicado e diferença sobre o estimado."],
+    atas: ["valor registrado em ata", "Barra cheia: o valor que a ata permite comprar até dez/2026."],
+    compras: ["comprado até 10/07/2026", "Parte cheia: comprado. Hachurado: saldo da ata ainda não comprado."]
+  };
+  var cts = ["c-itens", "c-adj", "c-comp", "c-data"].map(function (id) { return document.getElementById(id); });
+
+  function ativa(cena) {
+    var e = cena.getAttribute("data-estado");
+    palco.setAttribute("data-estado", e);
+    etapa.textContent = ROT[e][0]; leg.textContent = ROT[e][1];
+    cena.getAttribute("data-ct").split("|").forEach(function (v, i) { cts[i].textContent = v; });
+  }
+  var cenas = Array.prototype.slice.call(document.querySelectorAll(".cena"));
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { if (en.isIntersecting) ativa(en.target); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    cenas.forEach(function (c) { io.observe(c); });
+  }
+
+  // ---------- Mapa de fluxo ----------
+  var svg = document.getElementById("fluxo"), painel = document.getElementById("painel");
+  var NS = "http://www.w3.org/2000/svg";
+  var X = { edital: 150, propostas: 300, res: 470, ata: 690, comp: 900 }, NW = 16, TOPO = 78, ALT = 260, GAP = 16;
+
+  function el(tag, at, pai) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    (pai || svg).appendChild(e); return e;
+  }
+  function texto(x, y, t, cls, ancora) {
+    var e = el("text", { x: x, y: y, "class": cls || "", "text-anchor": ancora || "start" }); e.textContent = t; return e;
+  }
+  function banda(x1, a1, b1, x2, a2, b2, cls, estilo) {
+    var xm = (x1 + x2) / 2;
+    var d = "M" + x1 + "," + a1 + " C" + xm + "," + a1 + " " + xm + "," + a2 + " " + x2 + "," + a2 +
+      " L" + x2 + "," + b2 + " C" + xm + "," + b2 + " " + xm + "," + b1 + " " + x1 + "," + b1 + " Z";
+    return el("path", { d: d, "class": cls, style: estilo });
+  }
+
+  var PAINEL = {
+    planejamento: ["Planejamento · sem dado", "O órgão define o que, quanto e por quê (Lei 14.133, art. 18), ligado ao plano de contratações anual (art. 12, VII).", "A release não tem o bloco planning.", "Nenhum: onde estaria, o PCA no PNCP.", "A compra estava no plano anual? De onde veio o preço estimado (art. 23)?"],
+    edital: ["Edital · 17/09/2025", "Pregão eletrônico (art. 28, I) com registro de preços, modo Aberto-Fechado.", "16 itens. Valor estimado de R$ 19.380, somando só os 3 itens que têm estimativa.", "tender.value, tender.items[].unit.value, tender.procurementMethodDetails", "Pergunta 1: os 13 itens com estimativa R$ 0,00 são orçamento sigiloso (art. 24) ou falta de dado?"],
+    propostas: ["Propostas · 17 a 30/09/2025 · sem dado da disputa", "Prazo mínimo de 8 dias úteis para bens pelo menor preço (art. 55, I, a).", "13 dias corridos, 9 dias úteis: prazo cumprido. Participantes e lances não aparecem.", "tender.tenderPeriod; o bloco bids não existe nesta fonte.", "Pergunta 2: quantas empresas disputaram cada item?"],
+    desconto: ["Desconto · R$ 1.300", "Diferença entre o valor estimado e o adjudicado.", "R$ 1.000 no atenolol (R$ 0,14 → R$ 0,12) e R$ 300 na varfarina (R$ 0,15 → R$ 0,12). Na sinvastatina, zero.", "Calculado: tender.items[].unit.value × quantidade menos awards[].value.", "Pergunta 4: por que a sinvastatina saiu sem desconto?"],
+    semvenc: ["13 itens sem vencedor · R$ ?", "Item sem proposta válida fica deserto ou fracassado.", "Alopurinol (2), amiodarona, carvedilol (2), digoxina, doxazosina, gliclazida, levotiroxina (3) e sinvastatina 20 e 40 mg. Todos com estimativa R$ 0,00, por isso não têm valor no mapa.", "Itens de tender.items sem nenhuma adjudicação em awards.", "Pergunta 3: deserto, fracassado ou ainda em andamento? Foram licitados de novo?"],
+    saldo: ["Saldo das atas · R$ 10.480 (58%)", "A ata não obriga a comprar; o saldo pode ser usado até o fim da vigência.", "Sem compra até 10/07/2026: R$ 3.012 do atenolol, R$ 6.880 da sinvastatina e R$ 588 da varfarina. As atas valem até dez/2026.", "Calculado: valor_total da ata menos contracts[].value.", "Pergunta 7: o saldo foi usado até dezembro de 2026?"],
+    pagamento: ["Entrega e pagamento · sem dado", "O fornecedor entrega, o órgão confere (liquidação) e paga.", "Cada contrato prevê 1 parcela (contracts[].milestones). Não há dado de entrega nem de pagamento.", "Nenhum: para órgãos federais, Portal da Transparência.", "Pergunta 8: o ministério pagou o que contratou, depois da entrega?"]
+  };
+  ORDEM.forEach(function (k) {
+    var m = MED[k];
+    PAINEL["res-" + k] = ["Resultado · " + m.nome, "Em 11/11/2025, o item foi adjudicado e o resultado homologado (art. 71).",
+      m.forn + ": " + m.qtd + " unidades a R$ " + m.unitAdj + " (estimado R$ " + m.unitEst + ", " + m.dif + "), total " + rs(m.adj) + ".",
+      "awards[].suppliers, awards[].items[].unit.value, awards[].value",
+      k === "S" ? "Pergunta 4: por que saiu sem desconto?" : "Compare o preço com outras compras do mesmo código CATMAT."];
+    PAINEL["ata-" + k] = ["Ata " + m.ata + " · " + m.nome, "Registra o preço por até 1 ano, prorrogável por mais 1 (art. 84); outros órgãos podem aderir (art. 86).",
+      "Assinada em " + m.ataData + ", vigência de " + m.vig + ", " + rs(m.adj) + " registrados. Processo " + m.proc + ".",
+      "atas_2025.csv: data_assinatura, data_vigencia_inicial, data_vigencia_final, valor_total; id_compra = tender.id",
+      "Pergunta 5: outros órgãos aderiram a esta ata?"];
+    PAINEL["comp-" + k] = [m.inst + " · " + m.nome, k === "V" ? "Nota de empenho no lugar do contrato: permitida em compra com entrega imediata e integral, sem obrigações futuras (art. 95)." : "Contrato assinado com base na ata de registro de preços.",
+      "Assinado em " + m.instData + ", " + rs(m.comp) + " (" + m.usoTxt + " da ata), vigência até " + m.vigInst + "." + (k === "V" ? " Para a Saúde Indígena (SESAI), natureza de despesa 33.90.30.09." : ""),
+      "contracts[]: title, dateSigned, value, period, awardID",
+      k === "V" ? "Pergunta 6: a compra só por empenho se enquadra no art. 95?" : "A soma dos contratos cabe na ata e no adjudicado?"];
+  });
+
+  var selecionado = "semvenc";
+  function mostraPainel(id) {
+    selecionado = id;
+    var p = PAINEL[id];
+    painel.innerHTML = "<h3></h3><p class='lei'></p><p></p><p class='campo'>Campo: <code></code></p><div class='pergunta'><span class='n'>?</span><b></b></div>";
+    painel.querySelector("h3").textContent = p[0];
+    painel.querySelector(".lei").textContent = p[1];
+    painel.querySelectorAll("p")[1].textContent = p[2];
+    painel.querySelector("code").textContent = p[3];
+    painel.querySelector(".pergunta b").textContent = p[4];
+    Array.prototype.forEach.call(svg.querySelectorAll(".no"), function (n) { n.classList.toggle("sel", n.getAttribute("data-id") === id); });
+  }
+
+  function no(id, x, y, w, h, estilo, rotulo, med) {
+    var g = el("g", { "class": "no", tabindex: "0", role: "button", "data-id": id, "aria-label": PAINEL[id][0] });
+    el("rect", { x: x, y: y, width: w, height: Math.max(h, 2), rx: 2, style: estilo }, g);
+    g.addEventListener("click", function () { mostraPainel(id); });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mostraPainel(id); } });
+    if (med) {
+      g.addEventListener("mouseenter", function () { svg.setAttribute("data-foco", med); });
+      g.addEventListener("mouseleave", function () { svg.removeAttribute("data-foco"); });
+    }
+    return g;
+  }
+  var HACH = "fill: url(#hach); stroke: var(--hatch); stroke-width: 1px;";
+  var VAZIO = "fill: none; stroke: var(--hatch); stroke-width: 1.5px; stroke-dasharray: 5 4;";
+
+  function desenha(modo) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var defs = el("defs", {});
+    var pat = el("pattern", { id: "hach", patternUnits: "userSpaceOnUse", width: 6, height: 6, patternTransform: "rotate(45)" }, defs);
+    el("rect", { width: 6, height: 6, style: "fill: var(--surface)" }, pat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 6, style: "stroke: var(--hatch); stroke-width: 2.5px" }, pat);
+
+    var itens = modo === "itens";
+    var s = itens ? ALT / 16 : ALT / 19380;
+    function v(k, campo) { return itens ? 1 : MED[k][campo]; }
+
+    // Cabeçalhos das colunas e fonte do dado
+    [["Planejamento", 55, "nenhuma"], ["Edital", X.edital + NW / 2, "tender"], ["Propostas", X.propostas + 40, "bids: não existe"],
+     ["Resultado", X.res + NW / 2, "awards"], ["Atas", X.ata + NW / 2, "atas_2025.csv"], ["Compra", X.comp + NW / 2, "contracts[]"], ["Pagamento", 1145, "nenhuma"]]
+      .forEach(function (c) { texto(c[1], 26, c[0], "cab", "middle"); texto(c[1], 44, c[2], "fonte", "middle"); });
+
+    // Etapas sem dado
+    var gp = no("planejamento", 15, TOPO, 80, 90, VAZIO); texto(55, TOPO + 50, "sem dado", "t2", "middle");
+    var gpr = no("propostas", X.propostas, TOPO - 8, 80, ALT + 28, VAZIO);
+    texto(X.propostas + 40, TOPO + ALT + 40, "disputa sem dado", "t2", "middle");
+    var gpg = no("pagamento", 1105, TOPO, 80, 90, VAZIO); texto(1145, TOPO + 50, "sem dado", "t2", "middle");
+
+    // Coluna Edital: um bloco com segmentos por remédio (+ 13 itens no modo itens)
+    var y = TOPO, seg = {};
+    ORDEM.forEach(function (k) { seg[k] = y; y += v(k, "est") * s; });
+    var yFimMed = y, y13 = y;
+    if (itens) y += 13 * s;
+    no("edital", X.edital, TOPO, NW, y - TOPO, "fill: var(--ink-2)");
+    texto(X.edital - 8, TOPO + 14, "Edital", "lbl", "end");
+    texto(X.edital - 8, TOPO + 30, itens ? "16 itens" : "R$ 19.380", "t2 lbl", "end");
+    texto(X.edital - 8, TOPO + 45, itens ? "" : "estimados", "t2 lbl", "end");
+
+    // Coluna Resultado: vencedores + desconto + sem vencedor
+    var yr = TOPO, res = {};
+    ORDEM.forEach(function (k) { res[k] = yr; yr += v(k, "adj") * s + GAP; });
+    var yDesc = yr, hDesc = itens ? 0 : 1300 * s;
+    if (!itens) yr += hDesc + GAP;
+    var ySem = yr, hSem = itens ? 13 * s : 26;
+
+    // Bandas Edital → Resultado (e vazamentos)
+    var yDescCursor = yDesc;
+    ORDEM.forEach(function (k) {
+      var a = seg[k], hAdj = v(k, "adj") * s;
+      banda(X.edital + NW, a, a + hAdj, X.res, res[k], res[k] + hAdj, "banda m-" + k, "fill: var(--" + k + ")");
+      var hD = itens ? 0 : (MED[k].est - MED[k].adj) * s;
+      if (hD > 0) {
+        banda(X.edital + NW, a + hAdj, a + hAdj + hD, X.res, yDescCursor, yDescCursor + hD, "banda m-" + k, "fill: var(--" + k + ")");
+        yDescCursor += hD;
+      }
+    });
+    if (itens) banda(X.edital + NW, y13, y13 + 13 * s, X.res, ySem, ySem + hSem, "banda", "fill: url(#hach)");
+    else el("path", { d: "M" + (X.edital + NW) + "," + yFimMed + " C" + (X.edital + 160) + "," + yFimMed + " " + (X.res - 160) + "," + (ySem + 13) + " " + X.res + "," + (ySem + 13), style: "fill: none; stroke: var(--hatch); stroke-width: 1.5px; stroke-dasharray: 5 4" });
+
+    ORDEM.forEach(function (k) {
+      var h = v(k, "adj") * s, m = MED[k];
+      no("res-" + k, X.res, res[k], NW, h, "fill: var(--" + k + ")", null, k);
+      texto(X.res + NW + 8, res[k] + Math.min(h / 2, 14) + 4, m.forn, "lbl");
+      texto(X.res + NW + 8, res[k] + Math.min(h / 2, 14) + 19, itens ? m.nome : rs(m.adj) + " (" + m.dif + ")", "t2 lbl");
+    });
+    if (!itens) {
+      no("desconto", X.res, yDesc, NW, hDesc, HACH);
+      texto(X.res + NW + 8, yDesc + 10, "Desconto R$ 1.300", "t2 lbl");
+    }
+    no("semvenc", X.res, ySem, itens ? NW : 120, hSem, itens ? HACH : VAZIO);
+    texto(X.res + (itens ? NW + 8 : 128), ySem + (itens ? hSem / 2 : 12), "13 itens sem vencedor", "lbl");
+    texto(X.res + (itens ? NW + 8 : 128), ySem + (itens ? hSem / 2 + 15 : 27), itens ? "13 de 16" : "R$ ? (estimativa zerada)", "t2 lbl");
+
+    // Coluna Atas, alinhada ao resultado
+    ORDEM.forEach(function (k) {
+      var h = v(k, "adj") * s, m = MED[k];
+      banda(X.res + NW, res[k], res[k] + h, X.ata, res[k], res[k] + h, "banda m-" + k, "fill: var(--" + k + ")");
+      no("ata-" + k, X.ata, res[k], NW, h, "fill: var(--" + k + ")", null, k);
+      texto(X.ata + NW + 8, res[k] + Math.min(h / 2, 14) + 4, "Ata " + m.ata.slice(0, 5), "lbl");
+      texto(X.ata + NW + 8, res[k] + Math.min(h / 2, 14) + 19, itens ? "1 item" : rs(m.adj), "t2 lbl");
+    });
+
+    // Coluna Compra: instrumentos + saldo
+    var yc = TOPO, comp = {};
+    ORDEM.forEach(function (k) { comp[k] = yc; yc += v(k, "comp") * s + GAP + (itens ? 0 : 6); });
+    var ySaldo = yc + 4, saldoCursor = ySaldo;
+    ORDEM.forEach(function (k) {
+      var hc = v(k, "comp") * s, m = MED[k];
+      banda(X.ata + NW, res[k], res[k] + hc, X.comp, comp[k], comp[k] + hc, "banda m-" + k, "fill: var(--" + k + ")");
+      if (!itens) {
+        var hs = (m.adj - m.comp) * s;
+        banda(X.ata + NW, res[k] + hc, res[k] + hc + hs, X.comp, saldoCursor, saldoCursor + hs, "banda m-" + k, "fill: var(--" + k + ")");
+        saldoCursor += hs;
+      }
+      var forma = k === "V" ? "fill: var(--V); stroke: var(--ink); stroke-width: 1px; stroke-dasharray: 3 2" : "fill: var(--" + k + ")";
+      no("comp-" + k, X.comp, comp[k], NW, hc, forma, null, k);
+      texto(X.comp + NW + 8, comp[k] + Math.max(hc / 2, 6) + 4, m.inst.replace("/2026", ""), "lbl");
+      texto(X.comp + NW + 8, comp[k] + Math.max(hc / 2, 6) + 19, itens ? m.nome : rs(m.comp) + " · " + m.usoTxt + " da ata", "t2 lbl");
+    });
+    if (!itens) {
+      no("saldo", X.comp, ySaldo, NW, saldoCursor - ySaldo, HACH);
+      texto(X.comp + NW + 8, ySaldo + 40, "Saldo das atas R$ 10.480", "lbl");
+      texto(X.comp + NW + 8, ySaldo + 55, "58% sem compra até 10/07/2026", "t2 lbl");
+      texto(X.comp + NW + 8, ySaldo + 70, "atas valem até dez/2026", "t2 lbl");
+    }
+
+    // Datas na base
+    var yB = 462;
+    el("line", { x1: 15, y1: yB - 14, x2: 1185, y2: yB - 14, style: "stroke: var(--line); stroke-width: 1px" });
+    [["antes de 17/09/25", 55], ["17/09/25", X.edital + NW / 2], ["17 a 30/09/25", X.propostas + 40], ["11/11/25", X.res + NW / 2],
+     ["02 e 09/12/25", X.ata + NW / 2], ["27/02 a 08/04/26", X.comp + NW / 2], ["?", 1145]]
+      .forEach(function (d) { texto(d[1], yB, d[0], "fonte", "middle"); });
+
+    mostraPainel(selecionado);
+  }
+
+  var bRs = document.getElementById("modo-rs"), bIt = document.getElementById("modo-itens");
+  function modo(m) {
+    bRs.setAttribute("aria-pressed", String(m === "rs")); bIt.setAttribute("aria-pressed", String(m === "itens"));
+    // Desconto e saldo só existem no modo R$.
+    if (m === "itens" && (selecionado === "desconto" || selecionado === "saldo")) selecionado = "semvenc";
+    desenha(m);
+  }
+  bRs.addEventListener("click", function () { modo("rs"); });
+  bIt.addEventListener("click", function () { modo("itens"); });
+  desenha("rs");
+})();
+</script>
