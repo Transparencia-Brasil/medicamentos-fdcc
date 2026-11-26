@@ -72,3 +72,4 @@ vignettes/*.pdf
 # Coletor de contratações: saídas e logs
 /tasks/coleta-contratacoes/outputs/*
 !/tasks/coleta-contratacoes/outputs/.gitkeep
+CLAUDE.md
