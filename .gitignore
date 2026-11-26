@@ -86,3 +86,4 @@ vignettes/*.pdf
 # Bytecode do Python, em qualquer pasta
 __pycache__/
 *.pyc
+CLAUDE.md
