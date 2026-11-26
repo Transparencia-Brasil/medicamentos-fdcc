@@ -60,14 +60,6 @@ vignettes/*.pdf
 # Atas de registro de preços usadas na análise de ARP (110 MB, acima do limite do GitHub)
 /tasks/analise-arp/docs/inputs/*.csv
 
-# Artefatos gerados pelo pipeline OCDS (dados, ZIPs e logs)
-/tasks/mapeamento-ocds/output/
-
-# CSVs de contratações e itens usados como entrada do mapeamento OCDS
-/tasks/mapeamento-ocds/input/contratacoes.csv
-/tasks/mapeamento-ocds/input/itens-medicamentos.csv
-/tasks/mapeamento-ocds/input/itens-medicamentos-resultados.csv
-
 # Coletor de contratos: saídas e logs
 /tasks/coleta-contratos/outputs/*
 !/tasks/coleta-contratos/outputs/.gitkeep
@@ -83,6 +75,13 @@ vignettes/*.pdf
 # Coletor de atas de registro de preços: saídas e logs
 /tasks/coleta-arp/outputs/*
 !/tasks/coleta-arp/outputs/.gitkeep
+
+# Lista de medicamentos do CATMAT, extraída do banco de medicamentos
+/data/catmat/catmat.csv
+
+# Mapeamento OCDS (tabela de itens, pacote OCDS e logs)
+/tasks/mapeamento-ocds/outputs/*
+!/tasks/mapeamento-ocds/outputs/.gitkeep
 
 # Bytecode do Python, em qualquer pasta
 __pycache__/

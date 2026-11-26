@@ -5,23 +5,50 @@
 
 ## Objetivo
 
-Descrever o objetivo do projeto sendo versionado neste repositório (qual o produto final do repo?).
+Chegar às contratações de medicamentos do governo do Distrito Federal (comprador
+no DF e da esfera Distrital), a partir das contratações do Compras.gov.br em OCDS, e juntá-las aos contratos do
+Contratos.gov.br. O diagrama [`fluxo-medicamentos-df.excalidraw`](fluxo-medicamentos-df.excalidraw)
+mostra o caminho, do dado bruto ao arquivo final.
 
 ## Replicação
 
-Escrever aqui anotações importantes para replicação do projeto. Incluindo a ordem em que as tasks devem ser executadas.
+As tasks `coleta-*` só baixam dados, cada uma de uma fonte. Toda a manipulação
+fica na task [mapeamento-ocds](tasks/mapeamento-ocds/README.md).
 
-* Task1 - Descrição breve.
-* Task2 - Descrição breve.
+Antes, copie a lista de medicamentos do CATMAT, extraída do banco de
+medicamentos, para `data/catmat/catmat.csv` (ela fica fora do Git) e baixe os
+contratos e os itens dos contratos com a task
+[coleta-contratos](tasks/coleta-contratos/README.md), que roda à parte
+(`--arquivo contratos` e `--arquivo itens`). Depois, um comando roda o resto na
+ordem certa:
 
-Descrever o objetivo do projeto sendo versionado neste repositório (qual o produto final do repo?).
+```bash
+bash run-medicamentos-df.sh --anos 2025 2026
+```
 
-## Replicação
+Para cada ano:
 
-Escrever aqui anotações importantes para replicação do projeto. Incluindo a ordem em que as tasks devem ser executadas.
+1. [coleta-contratacoes](tasks/coleta-contratacoes/README.md): baixa as
+   contratações do país, em OCDS;
+2. [mapeamento-ocds](tasks/mapeamento-ocds/README.md): separa as do governo do
+   DF (esfera Distrital) e, delas,
+   as que têm medicamento, liga os contratos e grava uma tabela de itens (CSV) e
+   o pacote OCDS (JSON), só se a coleta do ano terminou com código 0.
 
-* Task1 - Descrição breve.
-* Task2 - Descrição breve.
+O script termina com um resumo por ano e sai com o maior código entre os
+passos. Cada task também pode rodar sozinha e grava seu próprio log.
+
+As tasks [coleta-empenhos](tasks/coleta-empenhos/README.md), que baixa os
+empenhos do GDF do Portal da Transparência do DF, e
+[coleta-arp](tasks/coleta-arp/README.md), que baixa as atas de registro de preços
+e os itens das atas do Compras.gov.br, também rodam à parte; os dados delas ainda
+não são ligados aos demais.
+
+Os testes do `run-medicamentos-df.sh` ficam em `tests/`:
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## Responsável
 

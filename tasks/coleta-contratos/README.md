@@ -1,9 +1,11 @@
 # Coleta de contratos (Contratos.gov.br · SEGES)
 
-Baixa o CSV de contratos do Contratos.gov.br publicado pela SEGES em
+Baixa o CSV de contratos, ou o CSV com os itens dos contratos, do
+Contratos.gov.br publicado pela SEGES em
 <https://repositorio.dados.gov.br/seges/comprasnet_contratos/> e o salva em
-`outputs/`, exatamente como veio da fonte. O arquivo cobre o país todo: o
-recorte do GDF fica para uma task seguinte.
+`outputs/`, exatamente como veio da fonte. Os arquivos cobrem o país todo: o
+recorte e a ligação com as contratações ficam na task
+[mapeamento-ocds](../mapeamento-ocds/README.md), que usa os dois.
 
 A coleta em si é feita pelo repositório
 [coletor-contratos](https://github.com/Transparencia-Brasil/coletor-contratos).
@@ -32,7 +34,15 @@ De qualquer pasta, informe o tipo de coleta e o período:
 bash tasks/coleta-contratos/src/run-coleta-contratos.sh --coleta anual --ano 2026
 bash tasks/coleta-contratos/src/run-coleta-contratos.sh --coleta mensal --ano 2026 --mes 07
 bash tasks/coleta-contratos/src/run-coleta-contratos.sh --coleta diario --ano 2026 --mes 07 --dia 09
+
+# os itens dos contratos do ano
+bash tasks/coleta-contratos/src/run-coleta-contratos.sh --coleta anual --ano 2026 --arquivo itens
 ```
+
+Para o mapeamento OCDS, baixe os dois arquivos anuais (`contratos` e `itens`) de
+cada ano que quiser incluir. `--arquivo` aceita `contratos` (o padrão) e
+`itens`; o arquivo de itens tem uma linha por item de contrato e existe nas
+coletas anual e mensal, não na diária. Em 2025, ele tem 223 MB.
 
 | Coleta | Parâmetros exigidos | Arquivo na fonte |
 | --- | --- | --- |
@@ -42,8 +52,8 @@ bash tasks/coleta-contratos/src/run-coleta-contratos.sh --coleta diario --ano 20
 
 Os argumentos são validados pelo coletor: parâmetro faltando ou sobrando, mês
 fora de 1 a 12 ou data inexistente encerram com código 2 antes de acessar a
-fonte. Este script aceita só `--coleta`, `--ano`, `--mes` e `--dia` (também na
-forma `--ano=2026`), além de `--help`. O destino é definido pela task, por isso
+fonte. Este script aceita só `--coleta`, `--ano`, `--mes`, `--dia` e `--arquivo`
+(também na forma `--ano=2026`), além de `--help`. O destino é definido pela task, por isso
 `--saida` não é aceito.
 
 ## Saídas
@@ -52,11 +62,14 @@ Ficam em `outputs/`, que o Git ignora (exceto o `.gitkeep`):
 
 ```text
 outputs/
-├── anual/{ano}/{AAAAMMDD}_{HHMMSS}_contratos_anual_{ano}.csv
-├── mensal/{ano}/{mes}/{AAAAMMDD}_{HHMMSS}_contratos_mensal_{ano}-{mes}.csv
+├── anual/{ano}/{AAAAMMDD}_{HHMMSS}_{arquivo}_anual_{ano}.csv
+├── mensal/{ano}/{mes}/{AAAAMMDD}_{HHMMSS}_{arquivo}_mensal_{ano}-{mes}.csv
 ├── diario/{ano}/{mes}/{dia}/{AAAAMMDD}_{HHMMSS}_contratos_diario_{ano}-{mes}-{dia}.csv
-└── LOGS/run-coleta-contratos-{coleta}-{período}-{AAAAMMDD}_{HHMMSS}.log
+└── LOGS/run-coleta-{arquivo}-{coleta}-{período}-{AAAAMMDD}_{HHMMSS}.log
 ```
+
+`{arquivo}` é `contratos` ou `itens`: os dois ficam na mesma pasta do período e
+se distinguem pelo nome.
 
 A data e a hora no nome são as do início da execução. Cada execução gera um
 arquivo novo, e nada é sobrescrito: as cópias se acumulam até serem removidas
