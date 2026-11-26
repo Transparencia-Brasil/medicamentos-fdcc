@@ -57,6 +57,9 @@ vignettes/*.pdf
 # Base de compras usada na análise local
 /tasks/analise-inicial-csv-e-api/docs/inputs/brazil_compras_2025.jsonl.gz
 
+# Atas de registro de preços usadas na análise de ARP (110 MB, acima do limite do GitHub)
+/tasks/analise-arp/docs/inputs/*.csv
+
 # Artefatos gerados pelo pipeline OCDS (dados, ZIPs e logs)
 /tasks/mapeamento-ocds/output/
 
@@ -72,6 +75,14 @@ vignettes/*.pdf
 # Coletor de contratações: saídas e logs
 /tasks/coleta-contratacoes/outputs/*
 !/tasks/coleta-contratacoes/outputs/.gitkeep
+
+# Coletor de empenhos: saídas e logs
+/tasks/coleta-empenhos/outputs/*
+!/tasks/coleta-empenhos/outputs/.gitkeep
+
+# Coletor de atas de registro de preços: saídas e logs
+/tasks/coleta-arp/outputs/*
+!/tasks/coleta-arp/outputs/.gitkeep
 
 # Bytecode do Python, em qualquer pasta
 __pycache__/
